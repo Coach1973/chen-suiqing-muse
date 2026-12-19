@@ -21,6 +21,7 @@ h2 .gold{color:#b8862b}
 .eyebrow{display:inline-block;font-size:20px;font-weight:800;letter-spacing:3px;color:#b8862b;border:2px solid #e3c98a;border-radius:999px;padding:4px 20px;margin-bottom:22px;background:#fff8ea}
 .progress{position:fixed;top:0;left:0;height:6px;background:linear-gradient(90deg,#b8862b,#e8c97a);z-index:200;width:0}
 nav.topbar{position:fixed;top:0;left:0;right:0;z-index:150;background:rgba(10,32,58,.92);backdrop-filter:blur(8px)}
+section{scroll-margin-top:104px}
 .nav-in{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px;min-width:0}
 .logo{color:#fff;text-decoration:none;font-size:26px;font-weight:900;letter-spacing:2px;white-space:nowrap}
 .logo b{color:#e8c97a}
@@ -232,7 +233,7 @@ footer p{margin-bottom:10px}
     <h2>獎座會積灰<br><span class="gold">陪伴的心</span>不會</h2>
     <p class="lead">業績是能力的證明，公益是初心的證明。穗青兩邊都認真：工作上拿獎，假日扮小丑陪孩子。</p>
     <div class="awards">
-      <div class="award reveal"><div class="bd"><div class="big">9 座</div><h3>錠嵂藍鵲獎</h3><p><span class="nw">2024 年</span>公開分享累計九座獎座，是多年服務品質與業績一起被肯定的紀錄。</p></div></div>
+      <div class="award reveal"><div class="bd"><div class="big">9 座</div><h3>錠嵂藍鵲獎</h3><p><span class="nw">2024 年</span>公開分享累計<span class="nw">九座獎座。</span>這是多年服務品質與業績一起被肯定的紀錄。</p></div></div>
       <div class="award reveal"><img src="clown1.jpg" alt="紅鼻子鵲寶公益劇團演出"><div class="bd"><h3>紅鼻子公益陪伴</h3><p>錠嵂藍鵲社福基金會「紅鼻子公益陪伴計畫」志工，連續 <span class="nw">2 年</span>隨劇團到社福機構與校園演出陪伴。（圖：劇團演出，中國時報）</p></div></div>
       <div class="award reveal"><img src="real-event.jpg" alt="陳穗青參加錠嵂活動"><div class="bd"><h3>業績王與單日名人榜</h3><p>近期社群見 <span class="nw">11 月</span>業績王表揚；<span class="nw">2026 年 10 月</span>兩度登上 <span class="nw">RunningMen</span> 單日名人榜第一名。</p></div></div>
     </div>
@@ -290,16 +291,21 @@ footer p{margin-bottom:10px}
   var dotNav=document.getElementById("dotNav");
   var secs=[].slice.call(document.querySelectorAll("section"));
   var SHORT=["開場","數字","關於穗青","專業服務","獎項公益","BNI 簡報","聯絡"];
+  var spyLock=0;
   var btns=secs.map(function(sec,i){
     if(!sec.id){sec.id="sec-"+i;}
     var b=document.createElement("button");b.type="button";
     var label=SHORT[i]||("第 "+(i+1)+" 段");
     b.setAttribute("aria-label","跳到"+label);
     b.innerHTML="<i>"+label+"</i>";
-    b.addEventListener("click",function(){document.getElementById(sec.id).scrollIntoView({behavior:reduced?"auto":"smooth"});});
+    b.addEventListener("click",function(){
+      btns.forEach(function(x,j){x.classList.toggle("on",j===i);});
+      spyLock=Date.now()+1000;
+      document.getElementById(sec.id).scrollIntoView({behavior:reduced?"auto":"smooth"});
+    });
     dotNav.appendChild(b);return b;
   });
-  var spy=new IntersectionObserver(function(es){es.forEach(function(e){
+  var spy=new IntersectionObserver(function(es){if(Date.now()<spyLock)return;es.forEach(function(e){
     if(e.isIntersecting){var idx=secs.indexOf(e.target);btns.forEach(function(b,j){b.classList.toggle("on",j===idx);});}
   });},{rootMargin:"-40% 0px -55% 0px"});
   secs.forEach(function(s){spy.observe(s);});
